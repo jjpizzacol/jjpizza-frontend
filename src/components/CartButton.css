@@ -1,0 +1,62 @@
+.cart-button {
+  position: fixed;
+  bottom: 7rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background: var(--color-accent-gradient);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  z-index: 998;
+}
+
+.cart-button:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 107, 53, 0.5);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--color-error);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  min-width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-bg-primary);
+  animation: badge-pop 0.3s ease-out;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-button {
+    bottom: 6rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+  }
+}

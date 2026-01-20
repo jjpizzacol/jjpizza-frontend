@@ -1,0 +1,111 @@
+.product-menu {
+  padding: var(--spacing-2xl) 0;
+  min-height: 100vh;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.menu-title {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--spacing-sm);
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.menu-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.category-filters {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-xl);
+  animation: slideIn 0.6s ease-out;
+}
+
+.category-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: inherit;
+  backdrop-filter: blur(10px);
+}
+
+.category-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 107, 53, 0.3);
+  transform: translateY(-2px);
+}
+
+.category-btn.active {
+  background: var(--color-accent-gradient);
+  border-color: transparent;
+  color: white;
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.products-grid {
+  margin-top: var(--spacing-xl);
+}
+
+.error-message {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-lg);
+  color: var(--color-error);
+}
+
+.error-message p {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-error);
+}
+
+.no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 768px) {
+  .product-menu {
+    padding: var(--spacing-xl) 0;
+  }
+  
+  .menu-title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .menu-subtitle {
+    font-size: var(--font-size-base);
+  }
+  
+  .category-filters {
+    gap: 0.5rem;
+  }
+  
+  .category-btn {
+    padding: 0.625rem 1rem;
+    font-size: var(--font-size-sm);
+  }
+}
