@@ -25,14 +25,14 @@ Aplicación web frontend para el menú digital de Pizzería JJ, desarrollada con
 
 - Node.js v16 o superior
 - npm o yarn
-- Backend API corriendo (ver [backend repository](https://github.com/TU_USUARIO/jj-pizza-backend))
+- Backend API corriendo (ver [backend repository](https://github.com/jjpizzacol/jjpizza-backend))
 
 ## 🔧 Instalación
 
 1. **Clonar el repositorio:**
 ```bash
-git clone https://github.com/TU_USUARIO/jj-pizza-frontend.git
-cd jj-pizza-frontend
+git clone https://github.com/jjpizzacol/jjpizza-frontend.git
+cd jjpizza-frontend
 ```
 
 2. **Instalar dependencias:**
@@ -264,7 +264,7 @@ Pizzería JJ
 
 ## 🔗 Enlaces
 
-- [Backend Repository](https://github.com/TU_USUARIO/jj-pizza-backend)
+- [Backend Repository](https://github.com/jjpizzacol/jjpizza-backend)
 - [React Documentation](https://react.dev/)
 - [Vite Documentation](https://vitejs.dev/)
 
