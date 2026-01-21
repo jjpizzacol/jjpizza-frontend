@@ -1,12 +1,14 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
+const getToken = () => localStorage.getItem('admin_token');
+
 export const productService = {
   // Get all products
   async getAllProducts() {
     try {
       const response = await fetch(`${API_URL}/products`);
       if (!response.ok) {
-        throw new Error('Failed to fetch products');
+        throw new Error('Error al obtener los productos');
       }
       return await response.json();
     } catch (error) {
@@ -20,7 +22,7 @@ export const productService = {
     try {
       const response = await fetch(`${API_URL}/products/${id}`);
       if (!response.ok) {
-        throw new Error('Failed to fetch product');
+        throw new Error('Error al obtener el producto');
       }
       return await response.json();
     } catch (error) {
@@ -36,11 +38,13 @@ export const productService = {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify(productData),
       });
       if (!response.ok) {
-        throw new Error('Failed to create product');
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Error al crear el producto');
       }
       return await response.json();
     } catch (error) {
@@ -56,11 +60,13 @@ export const productService = {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify(productData),
       });
       if (!response.ok) {
-        throw new Error('Failed to update product');
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Error al actualizar el producto');
       }
       return await response.json();
     } catch (error) {
@@ -74,14 +80,38 @@ export const productService = {
     try {
       const response = await fetch(`${API_URL}/products/${id}`, {
         method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${getToken()}`
+        }
       });
       if (!response.ok) {
-        throw new Error('Failed to delete product');
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Error al eliminar el producto');
       }
       return await response.json();
     } catch (error) {
       console.error('Error deleting product:', error);
       throw error;
     }
+  },
+
+  async uploadImage(file) {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const response = await fetch(`${API_URL}/upload`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${getToken()}`
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || 'Error al subir la imagen');
+    }
+
+    return await response.json();
   },
 };
