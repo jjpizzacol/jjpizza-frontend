@@ -110,7 +110,7 @@
   align-items: center;
   gap: 0.5rem;
   background: var(--color-bg-card);
-  border: 1px solid rgba(255, 107, 53, 0.3);
+  /* border removed as requested */
   border-radius: var(--radius-full);
   padding: 0.25rem;
 }

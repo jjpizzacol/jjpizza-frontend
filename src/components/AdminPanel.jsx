@@ -11,6 +11,18 @@ const AdminPanel = () => {
     const [error, setError] = useState('');
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingProduct, setEditingProduct] = useState(null);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('all');
+
+    const filterCategories = [
+        { id: 'all', label: 'Todas' },
+        { id: 'pizza', label: 'Pizzas' },
+        { id: 'salchipapa', label: 'Salchipapas' },
+        { id: 'lasaña', label: 'Lasañas' },
+        { id: 'perro', label: 'Perros' },
+        { id: 'hamburguesa', label: 'Hamburguesas' },
+        { id: 'bebida', label: 'Bebidas' }
+    ];
 
     const loadProducts = async () => {
         try {
@@ -28,6 +40,34 @@ const AdminPanel = () => {
     useEffect(() => {
         loadProducts();
     }, []);
+
+    const handleSearch = (e) => {
+        setSearchTerm(e.target.value);
+    };
+
+    const filteredProducts = products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                             product.description.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+        
+        return matchesSearch && matchesCategory;
+    });
+
+    const highlightText = (text, highlight) => {
+        if (!highlight || !highlight.trim()) {
+            return <span>{text}</span>;
+        }
+        const parts = text.split(new RegExp(`(${highlight})`, 'gi'));
+        return (
+            <span>
+                {parts.map((part, i) => 
+                    part.toLowerCase() === highlight.toLowerCase() ? 
+                    <mark key={i} className="highlight">{part}</mark> : 
+                    part
+                )}
+            </span>
+        );
+    };
 
     const handleAddProduct = () => {
         setEditingProduct(null);
@@ -89,22 +129,55 @@ const AdminPanel = () => {
 
             <main className="admin-main">
                 <header className="admin-header">
-                    <div>
+                    <div className="header-title-section">
                         <h2>Gestión de Productos</h2>
                         <p className="subtitle">{products.length} productos en el menú</p>
                     </div>
-                    <button className="add-product-btn" onClick={handleAddProduct}>
-                         <span>+</span> Nuevo Producto
-                    </button>
+                    <div className="header-actions">
+                        <div className="search-bar-container glass">
+                            <span className="search-icon">🔍</span>
+                            <input 
+                                type="text" 
+                                placeholder="Buscar por nombre o descripción..." 
+                                value={searchTerm}
+                                onChange={handleSearch}
+                                className="search-input"
+                            />
+                            {searchTerm && (
+                                <button className="clear-search" onClick={() => setSearchTerm('')}>✕</button>
+                            )}
+                        </div>
+                        <button className="add-product-btn" onClick={handleAddProduct}>
+                             <span>+</span> Nuevo Producto
+                        </button>
+                    </div>
                 </header>
+
+                <div className="admin-filters-container">
+                    <div className="category-filters">
+                        {filterCategories.map(cat => (
+                            <button
+                                key={cat.id}
+                                className={`filter-btn ${selectedCategory === cat.id ? 'active' : ''}`}
+                                onClick={() => setSelectedCategory(cat.id)}
+                            >
+                                {cat.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
 
                 {error && <div className="admin-error-alert">{error}</div>}
 
                 <div className="admin-content-card glass">
                     {loading ? (
                         <div className="admin-loading">Cargando productos...</div>
-                    ) : products.length === 0 ? (
-                        <div className="admin-empty">No hay productos disponibles. ¡Crea el primero!</div>
+                    ) : filteredProducts.length === 0 ? (
+                        <div className="admin-empty">
+                            {searchTerm || selectedCategory !== 'all' ? 
+                                `No se encontraron resultados para los filtros aplicados` : 
+                                'No hay productos disponibles. ¡Crea el primero!'}
+                        </div>
                     ) : (
                         <div className="table-responsive">
                             <table className="admin-table">
@@ -119,15 +192,17 @@ const AdminPanel = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {products.map(product => (
+                                    {filteredProducts.map(product => (
                                         <tr key={product._id}>
                                             <td>
                                                 <img src={product.image} alt={product.name} className="table-img" />
                                             </td>
                                             <td>
                                                 <div className="product-name-cell">
-                                                    <strong>{product.name}</strong>
-                                                    <span className="product-desc-trunc">{product.description}</span>
+                                                    <strong>{highlightText(product.name, searchTerm)}</strong>
+                                                    <span className="product-desc-trunc">
+                                                        {highlightText(product.description, searchTerm)}
+                                                    </span>
                                                 </div>
                                             </td>
                                             <td>

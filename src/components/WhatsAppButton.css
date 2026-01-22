@@ -1,0 +1,33 @@
+.whatsapp-button {
+  position: fixed;
+  bottom: 11.5rem; /* ~4.5rem above the cart button (which is at 7rem) */
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 99990; /* Slightly below Cart Button (99999) but above content */
+  text-decoration: none;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+@media (max-width: 768px) {
+  .whatsapp-button {
+    bottom: 6rem; /* ~4rem above the cart button (which is at 2rem) */
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    z-index: 10000; /* Match mobile z-index strategy */
+  }
+}

@@ -1,8 +1,10 @@
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const { addToCart, getItemQuantity, increaseQuantity, decreaseQuantity } = useCart();
+  const { addToast } = useToast();
   const quantity = getItemQuantity(product._id);
 
   const formatPrice = (price) => {
@@ -27,6 +29,7 @@ const ProductCard = ({ product }) => {
 
   const handleAddToCart = () => {
     addToCart(product);
+    addToast(`¡${product.name} agregado al carrito!`, 'success');
   };
 
   return (

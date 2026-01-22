@@ -25,13 +25,82 @@
   margin: 0 auto;
 }
 
+.menu-controls {
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  animation: slideIn 0.6s ease-out;
+}
+
+.search-wrapper {
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-base);
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-accent-primary);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.15);
+  transform: translateY(-2px);
+}
+
+.search-icon {
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  opacity: 0.7;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  width: 100%;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.clear-search {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: var(--color-text-secondary);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: all 0.2s;
+}
+
+.clear-search:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
 .category-filters {
   display: flex;
   gap: var(--spacing-sm);
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: var(--spacing-xl);
-  animation: slideIn 0.6s ease-out;
 }
 
 .category-btn {
@@ -87,25 +156,104 @@
   font-size: var(--font-size-lg);
 }
 
+/* Large Screen Optimization */
+@media (min-width: 1400px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   .product-menu {
-    padding: var(--spacing-xl) 0;
+    padding: var(--spacing-lg) 0;
   }
   
   .menu-title {
     font-size: var(--font-size-3xl);
+    padding: 0 var(--spacing-sm);
   }
   
   .menu-subtitle {
     font-size: var(--font-size-base);
+    padding: 0 var(--spacing-sm);
+  }
+
+  .menu-controls {
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    width: 100%;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .search-wrapper {
+    padding: 0; /* Remove padding as container handles it */
+    width: 100%;
+  }
+
+  .search-bar {
+    padding: 0.7rem 1.2rem;
+    width: 100%;
+  }
+
+  .search-input {
+    font-size: 16px; /* Prevent iOS zoom */
   }
   
+  /* New Wrapper for Admin-like behavior */
+  .category-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    /* Eliminate bleed hacks, keep it contained but scrollable */
+    margin: 0;
+    padding-left: 0.5rem; /* Slight padding for start */
+    padding-right: 0.5rem;
+  }
+  
+  .category-scroll-container::-webkit-scrollbar {
+    height: 4px;
+    display: block; /* Force show scrollbar indicator if needed */
+  }
+  
+  .category-scroll-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+
   .category-filters {
-    gap: 0.5rem;
+    display: flex;
+    gap: 0.8rem;
+    /* The Magic Sauce from AdminPanel */
+    min-width: max-content;
+    padding: 0;
+    margin: 0;
+    justify-content: flex-start;
+  }
+  
+  /* Remove old pseudo-element hacks */
+  .category-filters::after {
+    display: none;
   }
   
   .category-btn {
-    padding: 0.625rem 1rem;
-    font-size: var(--font-size-sm);
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    /* No flex-shrink needed due to min-width: max-content */
+    
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2rem;
+  }
+  
+  /* Ensure last item has padding */
+  .category-btn:last-child {
+    margin-right: 1.25rem;
+  }
+
+  .products-grid {
+    margin-top: var(--spacing-lg);
   }
 }

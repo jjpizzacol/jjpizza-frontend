@@ -14,7 +14,7 @@
   box-shadow: var(--shadow-lg), var(--shadow-glow);
   cursor: pointer;
   transition: all var(--transition-base);
-  z-index: 998;
+  z-index: 99999; /* Nuclear option for visibility */
 }
 
 .cart-button:hover {
@@ -54,9 +54,10 @@
 
 @media (max-width: 768px) {
   .cart-button {
-    bottom: 6rem;
+    bottom: 2rem; /* Adjusted for better reachability */
     right: 1.5rem;
     width: 56px;
     height: 56px;
+    z-index: 10000; /* Ensure it floats above everything */
   }
 }

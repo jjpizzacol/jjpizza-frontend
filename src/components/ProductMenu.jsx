@@ -8,6 +8,7 @@ const ProductMenu = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     fetchProducts();
@@ -37,9 +38,12 @@ const ProductMenu = () => {
     { id: 'bebida', label: '🥤 Bebidas' }
   ];
 
-  const filteredProducts = selectedCategory === 'all' 
-    ? products 
-    : products.filter(product => product.category === selectedCategory);
+  const filteredProducts = products.filter(product => {
+    const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         product.description.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   if (loading) {
     return (
@@ -76,16 +80,36 @@ const ProductMenu = () => {
           </p>
         </div>
 
-        <div className="category-filters">
-          {categories.map(category => (
-            <button
-              key={category.id}
-              onClick={() => setSelectedCategory(category.id)}
-              className={`category-btn ${selectedCategory === category.id ? 'active' : ''}`}
-            >
-              {category.label}
-            </button>
-          ))}
+        <div className="menu-controls">
+          <div className="search-wrapper">
+            <div className="search-bar glass">
+              <span className="search-icon">🔍</span>
+              <input
+                type="text"
+                placeholder="¿Qué se te antoja hoy? (ej: Pizza...)"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="search-input"
+              />
+              {searchTerm && (
+                <button className="clear-search" onClick={() => setSearchTerm('')}>✕</button>
+              )}
+            </div>
+          </div>
+
+          <div className="category-scroll-container">
+            <div className="category-filters">
+              {categories.map(category => (
+                <button
+                  key={category.id}
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`category-btn ${selectedCategory === category.id ? 'active' : ''}`}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="products-grid grid grid-auto-fit">
@@ -95,7 +119,11 @@ const ProductMenu = () => {
             ))
           ) : (
             <div className="no-products">
-              <p>No hay productos disponibles en esta categoría</p>
+              <p>
+                {searchTerm 
+                  ? `No encontramos nada que coincida con "${searchTerm}"` 
+                  : 'No hay productos disponibles en esta categoría'}
+              </p>
             </div>
           )}
         </div>

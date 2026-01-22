@@ -1,6 +1,8 @@
 import { useCart } from '../context/CartContext';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useToast } from '../context/ToastContext';
 import CheckoutModal from './CheckoutModal';
+import ConfirmModal from './ConfirmModal';
 import './Cart.css';
 
 const Cart = () => {
@@ -16,7 +18,9 @@ const Cart = () => {
     closeCart
   } = useCart();
 
+  const { addToast } = useToast();
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState(null);
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('es-CO', {
@@ -29,6 +33,30 @@ const Cart = () => {
   const handleCheckout = () => {
     setIsCheckoutOpen(true);
   };
+
+  const handleRemoveClick = (itemId) => {
+    setItemToDelete(itemId);
+  };
+
+  const confirmRemove = () => {
+    if (itemToDelete) {
+      removeFromCart(itemToDelete);
+      addToast('Producto eliminado del carrito', 'info');
+      setItemToDelete(null);
+    }
+  };
+
+  // Lock body scroll when cart is open
+  useEffect(() => {
+    if (isCartOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isCartOpen]);
 
   return (
     <>
@@ -52,7 +80,7 @@ const Cart = () => {
           <>
             <div className="cart-items">
               {cartItems.map(item => (
-                <div key={item._id} className="cart-item">
+                <div key={item._id} className="cart-item animate-fade-in">
                   <img src={item.image} alt={item.name} className="cart-item-image" />
                   
                   <div className="cart-item-details">
@@ -81,7 +109,7 @@ const Cart = () => {
                   <div className="cart-item-right">
                     <button 
                       className="remove-btn"
-                      onClick={() => removeFromCart(item._id)}
+                      onClick={() => handleRemoveClick(item._id)}
                       aria-label="Eliminar producto"
                     >
                       🗑️
@@ -118,6 +146,19 @@ const Cart = () => {
         <CheckoutModal 
           isOpen={isCheckoutOpen} 
           onClose={() => setIsCheckoutOpen(false)} 
+        />
+      )}
+
+      {itemToDelete && (
+        <ConfirmModal
+          isOpen={!!itemToDelete}
+          onClose={() => setItemToDelete(null)}
+          onConfirm={confirmRemove}
+          title="Eliminar producto"
+          message="¿Estás seguro de que quieres eliminar este producto de tu pedido?"
+          confirmText="Eliminar"
+          cancelText="Cancelar"
+          type="danger"
         />
       )}
     </>

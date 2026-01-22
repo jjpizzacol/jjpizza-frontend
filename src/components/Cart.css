@@ -249,10 +249,12 @@
 }
 
 .checkout-btn {
-  width: 100%;
-  margin: var(--spacing-md) var(--spacing-lg);
+  width: calc(100% - 4rem); /* Full width minus margins */
+  margin: var(--spacing-md) auto; /* Center horizontally */
   padding: var(--spacing-md);
   font-size: var(--font-size-lg);
+  display: flex; /* Ensure centering works if not full width */
+  justify-content: center;
 }
 
 /* Scrollbar for cart items */

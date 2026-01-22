@@ -74,8 +74,82 @@
 .admin-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     margin-bottom: 2.5rem;
+    gap: 2rem;
+}
+
+.header-title-section {
+    flex-shrink: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-grow: 1;
+    justify-content: flex-end;
+}
+
+.search-bar-container {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 400px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.search-bar-container:focus-within {
+    border-color: var(--color-accent-primary);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+}
+
+.search-icon {
+    font-size: 1.1rem;
+    margin-right: 0.8rem;
+    opacity: 0.5;
+}
+
+.search-input {
+    background: transparent !important;
+    border: none !important;
+    color: white !important;
+    outline: none !important;
+    font-size: 0.95rem;
+    width: 100%;
+    padding: 0.4rem 0;
+}
+
+.clear-search {
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+    padding: 0.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.clear-search:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.highlight {
+    background: rgba(255, 107, 53, 0.3);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
 }
 
 .admin-header h2 {
@@ -89,6 +163,8 @@
 }
 
 .add-product-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
     background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
     color: white;
     border: none;
@@ -102,9 +178,51 @@
     transition: all 0.3s ease;
 }
 
-.add-product-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+.admin-filters-container {
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.admin-filters-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.admin-filters-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.category-filters {
+    display: flex;
+    gap: 0.8rem;
+    min-width: max-content;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-secondary);
+    padding: 0.6rem 1.4rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.filter-btn.active {
+    background: var(--color-accent-primary);
+    color: white;
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
 }
 
 .admin-error-alert {

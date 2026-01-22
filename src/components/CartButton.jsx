@@ -2,7 +2,9 @@ import { useCart } from '../context/CartContext';
 import './CartButton.css';
 
 const CartButton = () => {
-  const { itemCount, toggleCart } = useCart();
+  const { itemCount, toggleCart, isCartOpen } = useCart();
+
+  if (isCartOpen) return null;
 
   return (
     <button 

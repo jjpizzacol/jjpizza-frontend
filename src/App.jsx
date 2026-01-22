@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import Header from './components/Header';
 import ProductMenu from './components/ProductMenu';
 import Footer from './components/Footer';
@@ -15,33 +16,35 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <CartProvider>
-          <div className="app">
-            <Routes>
-              {/* Rutas Públicas */}
-              <Route path="/" element={
-                <>
-                  <Header />
-                  <main className="main-content">
-                    <ProductMenu />
-                  </main>
-                  <Footer />
-                  <CartButton />
-                  <Cart />
-                </>
-              } />
+        <ToastProvider>
+          <CartProvider>
+            <div className="app">
+              <Routes>
+                {/* Rutas Públicas */}
+                <Route path="/" element={
+                  <>
+                    <Header />
+                    <main className="main-content">
+                      <ProductMenu />
+                    </main>
+                    <Footer />
+                    <CartButton />
+                    <Cart />
+                  </>
+                } />
 
-              <Route path="/login" element={<Login />} />
+                <Route path="/login" element={<Login />} />
 
-              {/* Rutas Protegidas de Administración */}
-              <Route path="/admin" element={
-                <ProtectedRoute>
-                  <AdminPanel />
-                </ProtectedRoute>
-              } />
-            </Routes>
-          </div>
-        </CartProvider>
+                {/* Rutas Protegidas de Administración */}
+                <Route path="/admin" element={
+                  <ProtectedRoute>
+                    <AdminPanel />
+                  </ProtectedRoute>
+                } />
+              </Routes>
+            </div>
+          </CartProvider>
+        </ToastProvider>
       </AuthProvider>
     </Router>
   );
